@@ -1,0 +1,141 @@
+{
+  "!": [
+    "███████████████   ███████████████  ███████████████",
+    "███████████████   ███████████████  ███████████████",
+    "███████████████   ███████████████  ███████████████",
+    "█████             █████            █████",
+    "█████             █████            █████",
+    "█████████████     ████████████     ███████████████",
+    "█████████████     ████████████     ███████████████",
+    "█████████████     ████████████     ███████████████",
+    "█████             █████                      █████",
+    "█████             █████                      █████",
+    "█████             █████            ███████████████",
+    "█████             █████            ███████████████",
+    "",
+    "Free Form Speaker Simulator",
+    "by H.Schibalsky"
+  ],
+  "createdWith": "0.7.16",
+  "savedWith": "0.7.16",
+  "activeFilterShared": false,
+  "baffleStepEnabled": false,
+  "boundaryLoading": {
+    "absorption": 0.12,
+    "backWallDistanceM": 0.3,
+    "backWallEnabled": false,
+    "backWallOnPlusX": true,
+    "floorDistanceM": 0.3,
+    "floorEnabled": false,
+    "micSideDistanceM": 2,
+    "roomDepthM": 5,
+    "roomEnabled": false,
+    "roomHeightM": 2.5,
+    "roomWidthM": 4,
+    "sideWallDistanceM": 0.3,
+    "sideWallEnabled": false
+  },
+  "defaultDepthM": 0.25,
+  "defaultWallThicknessM": 0.019,
+  "dimensions": [],
+  "displayMaxFrequencyHz": 1000,
+  "displayMinFrequencyHz": 10,
+  "driveVoltageV": 2.83,
+  "drivers": [
+    {
+      "depthOffsetM": 0,
+      "facing": "left",
+      "id": "1833B772-E39F-4A23-ABD5-F06F621B1175",
+      "name": "",
+      "panelID": "CAFF7F39-C3F4-4BD0-89BB-BC58CE05926A",
+      "parameters": {
+        "bl": 9.8,
+        "fs": 32,
+        "le": 0.6,
+        "leLossN": 1,
+        "leakageQl": 100,
+        "mms": 28,
+        "powerW": 100,
+        "qms": 4.2,
+        "re": 5.8,
+        "sd": 220,
+        "xmaxMm": 5
+      },
+      "polarityInverted": false,
+      "t": 0.3549678513138818
+    }
+  ],
+  "enclosureEdges": [],
+  "hiddenSeries": [],
+  "leakageQl": 100,
+  "listeningDistanceM": 1,
+  "panels": [
+    {
+      "id": "CAFF7F39-C3F4-4BD0-89BB-BC58CE05926A",
+      "a": [
+        0.2301294956997654,
+        0.44156469898358086
+      ],
+      "b": [
+        0.2301294956997654,
+        0.9406826622361217
+      ],
+      "thicknessM": 0.019
+    },
+    {
+      "id": "331C67F9-A56C-4BB5-A41E-623E724B6129",
+      "a": [
+        0.2301294956997654,
+        0.9406826622361217
+      ],
+      "b": [
+        0.5602629007036747,
+        0.9406826622361217
+      ],
+      "thicknessM": 0.019
+    },
+    {
+      "id": "ECFC4948-027E-4B3E-A44B-DEE04AF8459F",
+      "a": [
+        0.5602629007036747,
+        0.9406826622361217
+      ],
+      "b": [
+        0.5602629007036747,
+        0.4415646989835808
+      ],
+      "thicknessM": 0.019
+    },
+    {
+      "id": "5C2A01F7-12C6-4238-8F8B-4DE2DB28CB1C",
+      "a": [
+        0.5602629007036747,
+        0.4415646989835808
+      ],
+      "b": [
+        0.2301294956997654,
+        0.44156469898358086
+      ],
+      "thicknessM": 0.019
+    }
+  ],
+  "passiveRadiators": [],
+  "ports": [
+    {
+      "diameterM": 0.05,
+      "facing": "right",
+      "heightM": 0.05,
+      "id": "6204666C-9DE4-46CF-AD5D-DCF97B8FF4DB",
+      "lengthM": 0.11,
+      "panelID": "CAFF7F39-C3F4-4BD0-89BB-BC58CE05926A",
+      "shape": "round",
+      "t": 0.7304715609534022,
+      "flared": true
+    }
+  ],
+  "speedOfSoundMS": 345,
+  "stuffingRegions": [],
+  "wallLossStrength": 0,
+  "glues": [],
+  "curves": []
+}

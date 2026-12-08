@@ -1,0 +1,242 @@
+{
+  "!": [
+    "███████████████   ███████████████  ███████████████",
+    "███████████████   ███████████████  ███████████████",
+    "███████████████   ███████████████  ███████████████",
+    "█████             █████            █████",
+    "█████             █████            █████",
+    "█████████████     ████████████     ███████████████",
+    "█████████████     ████████████     ███████████████",
+    "█████████████     ████████████     ███████████████",
+    "█████             █████                      █████",
+    "█████             █████                      █████",
+    "█████             █████            ███████████████",
+    "█████             █████            ███████████████",
+    "",
+    "Free Form Speaker Simulator",
+    "by H.Schibalsky"
+  ],
+  "savedWith": "0.7.16",
+  "activeFilterShared": false,
+  "baffleStepEnabled": true,
+  "boundaryLoading": {
+    "absorption": 0.12,
+    "roomEnabled": false,
+    "roomHeightM": 2.5,
+    "backWallOnPlusX": true,
+    "micSideDistanceM": 2,
+    "sideWallDistanceM": 0.3,
+    "roomDepthM": 5,
+    "sideWallEnabled": false,
+    "floorEnabled": true,
+    "roomWidthM": 4,
+    "floorDistanceM": 0,
+    "backWallEnabled": false,
+    "backWallDistanceM": 0.3
+  },
+  "defaultDepthM": 0.5319999999999999,
+  "defaultWallThicknessM": 0.019,
+  "dimensions": [],
+  "displayMaxFrequencyHz": 500,
+  "displayMinFrequencyHz": 10,
+  "driveVoltageV": 2,
+  "drivers": [
+    {
+      "crossover": {
+        "activeEnabled": false,
+        "activeFilter": {
+          "stages": [
+            {
+              "alignment": "Butterworth",
+              "enabled": true,
+              "frequencyHz": 99,
+              "order": 4,
+              "q": 0.7071,
+              "type": "lowpass"
+            },
+            {
+              "enabled": true,
+              "frequencyHz": 29,
+              "order": 2,
+              "q": 1,
+              "type": "highpass"
+            }
+          ]
+        },
+        "passiveEnabled": false,
+        "rungs": [
+          {
+            "series": {
+              "empty": {}
+            },
+            "shunt": {
+              "empty": {}
+            }
+          },
+          {
+            "series": {
+              "empty": {}
+            },
+            "shunt": {
+              "empty": {}
+            }
+          },
+          {
+            "series": {
+              "empty": {}
+            },
+            "shunt": {
+              "empty": {}
+            }
+          }
+        ]
+      },
+      "depthOffsetM": 0,
+      "facing": "left",
+      "id": "729C5CEC-125A-4769-B110-AF8F3BE7EF89",
+      "name": "18LW1400-4",
+      "panelID": "89FA40A0-064D-4BE4-92A0-E5FF1DDAF85E",
+      "parameters": {
+        "bl": 22.1,
+        "cutoutDiameterM": 0.416,
+        "fs": 33,
+        "le": 1.5,
+        "leLossN": 1,
+        "leakageQl": 100,
+        "mms": 190,
+        "mountingDepthM": 0.189,
+        "powerW": 1000,
+        "qms": 6.6,
+        "re": 3.6,
+        "sd": 1225,
+        "weightKg": 13.3,
+        "xmaxMm": 9
+      },
+      "polarityInverted": false,
+      "rearMounted": true,
+      "t": 0.3557659037463405
+    }
+  ],
+  "enclosureEdges": [],
+  "hiddenSeries": [],
+  "leakageQl": 100,
+  "listeningDistanceM": 1,
+  "panels": [
+    {
+      "a": [
+        0.018410883802122753,
+        0.8215739835809225
+      ],
+      "b": [
+        0.9089108838021228,
+        0.8215739835809225
+      ],
+      "id": "7E6EA96B-C84D-47A6-B41E-8DA07119F560",
+      "thicknessM": 0.019
+    },
+    {
+      "a": [
+        0.9089108838021228,
+        0.8215739835809225
+      ],
+      "b": [
+        0.9089108838021228,
+        -0.05942601641907763
+      ],
+      "id": "F20D1E03-5106-4D64-9391-4371DFDA763C",
+      "thicknessM": 0.019
+    },
+    {
+      "a": [
+        0.9089108838021228,
+        -0.05942601641907763
+      ],
+      "b": [
+        0.0279108838021227,
+        -0.05942601641907763
+      ],
+      "id": "DE85B6A0-1B03-4B5A-9215-E7BC6DC74989",
+      "thicknessM": 0.019
+    },
+    {
+      "a": [
+        0.04056756033235198,
+        0.8215739835809225
+      ],
+      "b": [
+        0.10275390851938454,
+        0.7736561604411323
+      ],
+      "id": "6B065066-4039-4679-9DCB-89E3D22163EC",
+      "thicknessM": 0.019
+    },
+    {
+      "a": [
+        0.10275390851938454,
+        0.7736561604411323
+      ],
+      "b": [
+        0.7598267390334058,
+        0.6825997415986572
+      ],
+      "id": "89FA40A0-064D-4BE4-92A0-E5FF1DDAF85E",
+      "thicknessM": 0.019
+    },
+    {
+      "a": [
+        0.7598267390334058,
+        0.6825997415986572
+      ],
+      "b": [
+        0.7425736122344029,
+        0.13557503936289428
+      ],
+      "id": "7EE8DC0E-2B3E-47FD-AEF8-3B43738FFC8F",
+      "thicknessM": 0.019
+    },
+    {
+      "a": [
+        0.7425736122344029,
+        0.13557503936289428
+      ],
+      "b": [
+        0.1912451054127039,
+        0.08195138406772795
+      ],
+      "id": "5278C265-1DAB-49F6-8014-9C703E305100",
+      "thicknessM": 0.019
+    },
+    {
+      "a": [
+        0.0279108838021227,
+        -0.05942601641907763
+      ],
+      "b": [
+        0.027910883802122685,
+        0.34145204361023396
+      ],
+      "id": "DAAD12C0-354F-4529-859E-08EF355C5AAB",
+      "thicknessM": 0.019
+    },
+    {
+      "a": [
+        0.027910883802122685,
+        0.34145204361023396
+      ],
+      "b": [
+        0.2663371407516426,
+        0.4637464843681485
+      ],
+      "id": "CD1DC275-D8FD-4585-9AC2-4873C96888B4",
+      "thicknessM": 0.019
+    }
+  ],
+  "passiveRadiators": [],
+  "ports": [],
+  "speedOfSoundMS": 345,
+  "stuffingRegions": [],
+  "wallLossStrength": 0,
+  "glues": [],
+  "listeningHeightM": 0,
+  "curves": []
+}
