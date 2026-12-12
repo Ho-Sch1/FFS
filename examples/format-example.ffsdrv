@@ -1,0 +1,28 @@
+{
+  "fs"  : 38.0,
+  "qms" : 4.5,
+  "re"  : 5.6,
+  "le"  : 0.80,
+  "sd"  : 220.0,
+  "bl"  : 9.8,
+  "mms" : 28.0,
+
+  "leb" : 0.15,
+  "rss" : 12.0,
+  "ke"  : 0.08,
+
+  "xmaxMm"  : 6.5,
+  "powerW"  : 150,
+  "weightKg": 2.4,
+
+  "cutoutDiameterM"  : 0.186,
+  "mountingDepthM"   : 0.095,
+  "coneDepthM"       : 0.055,
+  "dustCapDiameterM" : 0.045,
+  "magnetDiameterM"  : 0.120,
+  "magnetHeightM"    : 0.040,
+  "flangeThicknessM" : 0.008,
+
+  "leakageQl" : 100,
+  "softBasket": false
+}

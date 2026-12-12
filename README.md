@@ -11,7 +11,7 @@ https://github.com/user-attachments/assets/fc37197e-d6a9-442b-84b9-b6998098486a
 The box from the video to open and play with: [vented.ffs](examples/vented.ffs)
 
 **[→ Download](#download)** · free for non-commercial use ·
-any browser (Windows, Linux, Mac) or as a Mac app · [Help](HELP.md) · [Tips](TIPS.md)
+any browser (Windows, Linux, Mac) or as a Mac app · [Help](HELP.md) · [Tips](TIPS.md) · [File formats](FORMATS.md)
 
 ## Key features
 

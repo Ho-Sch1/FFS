@@ -1,0 +1,142 @@
+{
+  "!": [
+    "███████████████   ███████████████  ███████████████",
+    "███████████████   ███████████████  ███████████████",
+    "███████████████   ███████████████  ███████████████",
+    "█████             █████            █████",
+    "█████             █████            █████",
+    "█████████████     ████████████     ███████████████",
+    "█████████████     ████████████     ███████████████",
+    "█████████████     ████████████     ███████████████",
+    "█████             █████                      █████",
+    "█████             █████                      █████",
+    "█████             █████            ███████████████",
+    "█████             █████            ███████████████",
+    "",
+    "Free Form Speaker Simulator",
+    "by H.Schibalsky"
+  ],
+  "savedWith": "0.8.1",
+  "activeFilterShared": false,
+  "baffleStepEnabled": true,
+  "boundaryLoading": {
+    "absorption": 0.12,
+    "backWallDistanceM": 0.3,
+    "backWallEnabled": false,
+    "backWallOnPlusX": true,
+    "floorDistanceM": 0.3,
+    "floorEnabled": false,
+    "micSideDistanceM": 2,
+    "roomDepthM": 5,
+    "roomEnabled": false,
+    "roomHeightM": 2.5,
+    "roomWidthM": 4,
+    "sideWallDistanceM": 0.3,
+    "sideWallEnabled": false
+  },
+  "defaultDepthM": 0.3,
+  "defaultWallThicknessM": 0.019,
+  "dimensions": [],
+  "displayMaxFrequencyHz": 1000,
+  "displayMinFrequencyHz": 10,
+  "driveVoltageV": 2.83,
+  "drivers": [
+    {
+      "depthOffsetM": 0,
+      "facing": "left",
+      "id": "00000000-0000-0000-0000-0000000000D1",
+      "name": "Woofer",
+      "panelID": "00000000-0000-0000-0000-00000000000A",
+      "parameters": {
+        "bl": 9.8,
+        "cutoutDiameterM": 0.186,
+        "fs": 38,
+        "le": 0.8,
+        "leLossN": 1,
+        "leakageQl": 100,
+        "mms": 28,
+        "mountingDepthM": 0.095,
+        "powerW": 0,
+        "qms": 4.5,
+        "re": 5.6,
+        "sd": 220,
+        "xmaxMm": 6.5
+      },
+      "polarityInverted": false,
+      "t": 0.35
+    }
+  ],
+  "enclosureEdges": [],
+  "hiddenSeries": [],
+  "leakageQl": 100,
+  "listeningDistanceM": 1,
+  "panels": [
+    {
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0,
+        0.37
+      ],
+      "id": "00000000-0000-0000-0000-00000000000A",
+      "thicknessM": 0.019
+    },
+    {
+      "a": [
+        -0.009500000000000008,
+        0.419
+      ],
+      "b": [
+        0.319,
+        0.419
+      ],
+      "id": "00000000-0000-0000-0000-00000000000B",
+      "thicknessM": 0.019
+    },
+    {
+      "a": [
+        0.319,
+        0.419
+      ],
+      "b": [
+        0.319,
+        0
+      ],
+      "id": "00000000-0000-0000-0000-00000000000C",
+      "thicknessM": 0.019
+    },
+    {
+      "a": [
+        0.319,
+        0
+      ],
+      "b": [
+        0,
+        0
+      ],
+      "id": "00000000-0000-0000-0000-00000000000D",
+      "thicknessM": 0.019
+    },
+    {
+      "a": [
+        0,
+        0.37
+      ],
+      "b": [
+        0.22,
+        0.37
+      ],
+      "id": "00000000-0000-0000-0000-00000000000E",
+      "thicknessM": 0.019
+    }
+  ],
+  "passiveRadiators": [],
+  "ports": [],
+  "speedOfSoundMS": 345,
+  "stuffingRegions": [],
+  "wallLossStrength": 0,
+  "glues": [],
+  "curves": []
+}

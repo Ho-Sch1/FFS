@@ -1,0 +1,158 @@
+# FFS file formats
+
+Both files FFS reads and writes are plain **JSON** text (UTF-8). This page is for people who want to write
+them from their own tools: a spreadsheet, a script, a Hornresp workbook.
+
+- [`.ffs`](#the-ffs-document): a cabinet (walls, drivers, settings)
+- [`.ffsdrv`](#the-ffsdrv-driver-file): one driver
+
+General rules for both: unknown keys are ignored, optional keys left out take their defaults, and a value
+you don't have is best left out (never write `null`). JSON allows no comments: the annotated listings
+below are for reading; the clean files are in [examples](examples).
+
+## The `.ffs` document
+
+Clean file: [examples/format-example.ffs](examples/format-example.ffs). Open it in FFS to see the box.
+
+FFS draws the cabinet as **one 2D cross-section** (a side view: x to the right, **y grows downward**, all in
+metres). The third axis (the depth, into the screen) is not drawn: the section is extruded by
+`defaultDepthM` and closed by two flat side walls. Everything else FFS derives from the walls by itself;
+there is no "port", "chamber" or "horn" object to write:
+
+- walls that close a region make a chamber;
+- two walls running side by side make a channel (vent, line, horn fold);
+- a **gap between two wall ends is an opening that radiates** (vent mouth, horn mouth).
+
+So a folded horn or a transmission line from a section drawing is written as walls only, exactly like the
+vent in this example: a bass-reflex box with its vent drawn as a channel along the bottom.
+
+```
+      D (top)
+    +-----------------------+
+    |                       |
+  A |  O driver             | C (back)
+    |                       |
+    +---------------E----+  |      E = shelf; air flows around its back end
+  mouth   channel           |
+    +-----------------------+
+      B (bottom)
+```
+
+```jsonc
+{
+  // ---- required ----
+  "defaultDepthM"      : 0.30,   // INNER depth of the box along the undrawn axis, m (between the side walls' inner faces)
+  "listeningDistanceM" : 1.0,    // microphone distance from the driver, m
+  "stuffingRegions"    : [],     // damping material; empty = none (the key is required, the list may be empty)
+
+  // ---- walls ("panels") ----
+  // Each wall is a straight board from point a to point b, given ON ITS CENTRELINE (the board's middle),
+  // with its thickness. A corner or T-joint: let the centrelines END IN THE SAME POINT -- FFS joins them.
+  // Here: outer centreline rectangle 0.319 x 0.419 m, 19 mm boards = inner air 0.300 x 0.400 m.
+  // "id" = any UUID, unique in the file; drivers refer to their wall by it.
+  "panels" : [
+    { "id" : "00000000-0000-0000-0000-00000000000A", "a" : [0, 0],         "b" : [0, 0.37],      "thicknessM" : 0.019 },  // A front baffle, stops above the channel
+    { "id" : "00000000-0000-0000-0000-00000000000B", "a" : [0, 0.419],     "b" : [0.319, 0.419], "thicknessM" : 0.019 },  // B bottom
+    { "id" : "00000000-0000-0000-0000-00000000000C", "a" : [0.319, 0.419], "b" : [0.319, 0],     "thicknessM" : 0.019 },  // C back
+    { "id" : "00000000-0000-0000-0000-00000000000D", "a" : [0.319, 0],     "b" : [0, 0],         "thicknessM" : 0.019 },  // D top
+    { "id" : "00000000-0000-0000-0000-00000000000E", "a" : [0, 0.37],      "b" : [0.22, 0.37],   "thicknessM" : 0.019 }   // E shelf: starts where A ends (one joint), stops 80 mm short of C
+  ],
+  // The front opening between A's end (0, 0.37) and B's start (0, 0.419) is the vent mouth: nothing else is needed.
+  // Channel: 30 mm clear height x 0.30 m depth x ~0.23 m long -> tuning roughly 50 Hz.
+  "defaultWallThicknessM" : 0.019,  // optional (default 0.019): thickness of the two UNDRAWN side walls
+
+  // ---- drivers ----
+  "drivers" : [
+    {
+      "id"      : "00000000-0000-0000-0000-0000000000D1",  // any UUID
+      "panelID" : "00000000-0000-0000-0000-00000000000A",  // the wall it is mounted in
+      "t"       : 0.35,     // position along that wall, 0 = at a, 1 = at b (here 0.35 x 0.37 m below the top)
+      "facing"  : "left",   // which way the cone's FRONT points: "left" or "right" of the direction a -> b,
+                            // with left = (-dy, dx) for d = b - a. Wall A runs (0,0) -> (0,0.37), i.e. +y,
+                            // so left = (-1, 0) = out of the box. Pick the side that is outside.
+      "name"    : "Woofer", // optional label
+      "parameters" : {      // exactly the content of an .ffsdrv file (see the .ffsdrv section below); required: fs qms re le sd bl mms
+        "fs" : 38.0, "qms" : 4.5, "re" : 5.6, "le" : 0.80, "sd" : 220.0, "bl" : 9.8, "mms" : 28.0,
+        "xmaxMm" : 6.5,
+        "cutoutDiameterM" : 0.186, "mountingDepthM" : 0.095
+      }
+    }
+  ],
+
+  // ---- optional: simulation settings (defaults if left out) ----
+  "driveVoltageV"         : 2.83,  // drive voltage, V RMS
+  "displayMinFrequencyHz" : 10,    // swept / shown frequency range, Hz
+  "displayMaxFrequencyHz" : 1000,
+  "baffleStepEnabled"     : true   // diffraction of the cabinet's front (default false = free-field 4pi)
+  // Optional "sectionView": "top" = the drawing is a TOP view (depth then is the height); absent = side view.
+  // Everything else FFS writes (tube ports, passive radiators, braces, curves, snapshots, view settings,
+  // the "!" banner FFS puts first for the Finder icon) is optional and best left to FFS.
+}
+```
+
+## The `.ffsdrv` driver file
+
+Clean file: [examples/format-example.ffsdrv](examples/format-example.ffsdrv). The driver's **name is the
+file name** (`Maker_Model.ffsdrv`). The same object, as `"parameters"`, holds each driver inside an `.ffs`.
+
+Qes, Qts, Vas and Cms are **not stored**: FFS derives them from the seven required values.
+
+The voice coil has three models; use exactly one:
+
+| model | keys | impedance |
+|---|---|---|
+| plain (datasheet data: use this) | `le` only | Re + jωLe |
+| power law (Wright) | `le` + `leLossN` | Re + K(jω)ⁿ, K = Le·(Le/Re)ⁿ⁻¹; n = 1 is the plain model |
+| Thorborg (L2R), fitted to a measured impedance | any of `leb`, `rss`, `ke` | Re + jωLeb + (Le ‖ Rss ‖ Ke·√(jω)) |
+
+As soon as any of `leb`, `rss`, `ke` is present the third model is used and `leLossN` is ignored.
+With `leb` present, `le` means the bound inductance of the parallel branch, not the series one.
+
+```jsonc
+{
+  // ---- required: Thiele-Small ----
+  "fs"  : 38.0,     // free-air resonance, Hz
+  "qms" : 4.5,      // mechanical Q
+  "re"  : 5.6,      // DC voice-coil resistance, ohm
+  "le"  : 0.80,     // inductance, mH. Simple model: THE coil inductance (series). With "leb" present: the BOUND inductance of the parallel branch (see below)
+  "sd"  : 220.0,    // effective cone area, cm^2
+  "bl"  : 9.8,      // force factor, T*m
+  "mms" : 28.0,     // moving mass INCLUDING air load, g (as on the datasheet)
+  // Qes, Qts, Vas, Cms are NOT stored: FFS derives them from the seven above.
+
+  // ---- voice coil: pick ONE of three models ----
+  // (a) plain:        only "le"                       -> Z = Re + jwLe                 (datasheet data: use this)
+  // (b) power law:    "le" + "leLossN"                -> Z = Re + K(jw)^n, K = Le(Le/Re)^(n-1)  (Wright; n = 1 is (a))
+  // (c) Thorborg L2R: "leb" and/or "rss" / "ke"       -> Z = Re + jwLeb + (Le || Rss || Ke*sqrt(jw))
+  //     As soon as ANY of leb/rss/ke is present, (c) is used and leLossN is ignored.
+  //     Only for a model FITTED to a measured impedance curve. Without leb, "le" stays the series coil and the
+  //     parallel branch holds only rss/ke.
+  "leb" : 0.15,     // (c) free (series) stray inductance, mH; its presence turns "le" into the parallel (bound) inductance
+  "rss" : 12.0,     // (c) parallel-branch resistance, ohm (eddy-current loss)
+  "ke"  : 0.08,     // (c) semi-inductance, ohm*sqrt(s) ("SH", Scan-Speak prints it); exponent fixed at 1/2
+  // "leLossN" : 0.7,  // (b) semi-inductor exponent, default 1; ignored here because (c) is in use
+
+  // ---- optional: ratings ----
+  "xmaxMm"  : 6.5,  // linear excursion, one-way peak, mm (0/absent = not given; the max-output reading then skips it)
+  "powerW"  : 150,  // continuous power handling, W (0/absent = not given)
+  "weightKg": 2.4,  // net weight, kg; only the wall-mode calculation reads it (absent = estimate from Sd)
+
+  // ---- optional: chassis, all in METRES, depths from the FRONT face of the baffle ----
+  // Display, build plan, 3D view / STEP and the 3D field. Absent = defaults derived from Sd.
+  "cutoutDiameterM"  : 0.186,  // baffle cutout diameter (front mounting)
+  "mountingDepthM"   : 0.095,  // front face of baffle to the back of the motor (datasheet "mounting depth", NOT overall depth incl. flange)
+  "coneDepthM"       : 0.055,  // front face of baffle to the dust cap
+  "dustCapDiameterM" : 0.045,  // dust cap diameter
+  "magnetDiameterM"  : 0.120,  // motor outer diameter
+  "magnetHeightM"    : 0.040,  // motor height (magnet + plates), from the back of the motor forward
+  "flangeThicknessM" : 0.008,  // basket flange thickness; read only when the driver is rear-mounted
+
+  // ---- optional: other ----
+  "leakageQl" : 100,       // leak between the cone's two sides (porous surround/dust cap); absent or 0 = 100
+  "softBasket": false      // true = stamped/plastic basket (wall modes only); absent = die-cast
+  // "outlineM": [[r, z], ...]  // traced basket profile in metres; FFS writes it from a DXF -- don't generate
+  // "ignoreLeInResponse"       // obsolete, found in old exports; ignored -- don't write it
+}
+```
+
+The values in both examples are invented; they are not the datasheet of any real driver.
