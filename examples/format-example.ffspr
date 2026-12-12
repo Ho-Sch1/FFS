@@ -1,0 +1,9 @@
+{
+  "sd" : 220.0,
+  "mms" : 90.0,
+  "fs" : 20.0,
+  "qms" : 8.0,
+  "addedMassG" : 0,
+  "xmaxMm" : 15,
+  "cutoutDiameterM" : 0.186
+}

@@ -4,7 +4,9 @@ Both files FFS reads and writes are plain **JSON** text (UTF-8). This page is fo
 them from their own tools: a spreadsheet, a script, a Hornresp workbook.
 
 - [`.ffs`](#the-ffs-document): a cabinet (walls, drivers, settings)
+  - [more: tapered side walls, tube ports, passive radiators, stuffing](#more-tapered-side-walls-tube-ports-passive-radiators-stuffing)
 - [`.ffsdrv`](#the-ffsdrv-driver-file): one driver
+- [`.ffspr`](#the-ffspr-passive-radiator-file): one passive radiator
 
 General rules for both: unknown keys are ignored, optional keys left out take their defaults, and a value
 you don't have is best left out (never write `null`). JSON allows no comments: the annotated listings
@@ -85,10 +87,88 @@ vent in this example: a bass-reflex box with its vent drawn as a channel along t
   "displayMaxFrequencyHz" : 1000,
   "baffleStepEnabled"     : true   // diffraction of the cabinet's front (default false = free-field 4pi)
   // Optional "sectionView": "top" = the drawing is a TOP view (depth then is the height); absent = side view.
-  // Everything else FFS writes (tube ports, passive radiators, braces, curves, snapshots, view settings,
+  // Tube ports, passive radiators, tapered side walls, stuffing: see the next section.
+  // Everything else FFS writes (braces, corner lines, crossovers, curves, snapshots, view settings,
   // the "!" banner FFS puts first for the Finder icon) is optional and best left to FFS.
 }
 ```
+
+## More: tapered side walls, tube ports, passive radiators, stuffing
+
+Clean file: [examples/format-example-2.ffs](examples/format-example-2.ffs): a closed box of the same size, here a
+wedge (0.30 m deep at the front, 0.20 m at the back), with a round tube port in the baffle and a 30 mm
+lining of fibre fill on the back wall. Keys already explained above are not commented again.
+
+```jsonc
+{
+  "defaultDepthM"      : 0.30,   // inner depth where no anchor says otherwise -- here: at the front
+  "listeningDistanceM" : 1.0,
+
+  // ---- walls; one of them carries "depthM" ----
+  // "depthM" on a wall = the box's INNER depth at that wall's middle. The two side walls are flat planes:
+  // with ONE such wall, the depth runs linearly from depthM there to defaultDepthM at the far side of the
+  // drawing (here: 0.20 m at the back, 0.30 m at the front: a wedge seen from above).
+  // With TWO parallel walls carrying depthM, it runs linearly between those two. At most two walls carry one.
+  "panels" : [
+    { "id" : "00000000-0000-0000-0000-00000000000A", "a" : [0, 0],         "b" : [0, 0.419],     "thicknessM" : 0.019 },  // A front baffle
+    { "id" : "00000000-0000-0000-0000-00000000000B", "a" : [0, 0.419],     "b" : [0.319, 0.419], "thicknessM" : 0.019 },  // B bottom
+    { "id" : "00000000-0000-0000-0000-00000000000C", "a" : [0.319, 0.419], "b" : [0.319, 0],     "thicknessM" : 0.019,
+      "depthM" : 0.20 },                                                                                                  // C back: 0.20 m deep
+    { "id" : "00000000-0000-0000-0000-00000000000D", "a" : [0.319, 0],     "b" : [0, 0],         "thicknessM" : 0.019 }   // D top
+  ],
+
+  "drivers" : [
+    { "id" : "00000000-0000-0000-0000-0000000000D1", "panelID" : "00000000-0000-0000-0000-00000000000A",
+      "t" : 0.35, "facing" : "left",
+      "parameters" : { "fs" : 38.0, "qms" : 4.5, "re" : 5.6, "le" : 0.80, "sd" : 220.0, "bl" : 9.8, "mms" : 28.0 } }
+  ],
+
+  // ---- tube ports ----
+  // A port is a tube through a wall, placed like a driver (panelID, t). Its "facing" is the direction the
+  // TUBE runs from the wall: into the box (usual) or out of it. Length = the whole tube, wall included.
+  "ports" : [
+    { "id" : "00000000-0000-0000-0000-0000000000F1",
+      "panelID" : "00000000-0000-0000-0000-00000000000A",
+      "t" : 0.80,              // low on the baffle
+      "facing" : "right",      // wall A runs +y, so right = (+1, 0) = into the box
+      "shape" : "round",       // "round" (diameterM) or "slot" (heightM x slotDepthM)
+      "diameterM" : 0.05,      // inner diameter
+      "heightM" : 0.05,        // slot height; unused for a round port but REQUIRED (any value)
+      "lengthM" : 0.15 }
+      // slot instead: "shape" : "slot", "heightM" : 0.03 (in the drawing plane), "slotDepthM" : 0.20
+      //   (along the undrawn axis; left out = the full inner depth), "lengthM" : 0.15
+      // optional: "flared" : true (round only) = FFS's printable flared port, lengthM is then its overall length
+  ],
+
+  // ---- stuffing ----
+  // A region grows from "seedPoint" through the air up to "extentM" (measured along the air, not through walls).
+  // Fibre fill (polyester wadding) by its density in kg/m^3; open-cell foam instead: "foamPoreM" = median pore size, m.
+  // With "liningThicknessM" it is a LINING: only that thick along the walls, and extentM then runs along the wall.
+  "stuffingRegions" : [
+    { "id" : "00000000-0000-0000-0000-0000000000A1",
+      "seedPoint" : [0.29, 0.21],   // just inside the back wall
+      "densityKgM3" : 10,           // fibre fill, 10 kg/m^3
+      "extentM" : 0.30,             // reaches 0.30 m along the wall each way
+      "liningThicknessM" : 0.03 }   // 30 mm lining; leave out for a volume fill
+  ]
+}
+```
+
+A **passive radiator** is placed exactly like a driver; its `parameters` are the content of an
+[`.ffspr`](#the-ffspr-passive-radiator-file) file. In the box above, one in the back wall instead of the port:
+
+```jsonc
+"passiveRadiators" : [
+  { "id" : "00000000-0000-0000-0000-0000000000B1",
+    "panelID" : "00000000-0000-0000-0000-00000000000C",   // back wall C
+    "t" : 0.5,
+    "facing" : "left",      // C runs (0.319,0.419) -> (0.319,0), i.e. -y, so left = (+1, 0) = out of the box
+    "parameters" : { "sd" : 220.0, "mms" : 90.0, "fs" : 20.0, "qms" : 8.0, "xmaxMm" : 15 } }
+]
+```
+
+Not described here, because they are still changing: braces, corner channels, board cutouts, stuffing mats.
+To see how FFS writes something, draw it in FFS, save, and look into the file.
 
 ## The `.ffsdrv` driver file
 
@@ -148,11 +228,29 @@ With `leb` present, `le` means the bound inductance of the parallel branch, not 
   "flangeThicknessM" : 0.008,  // basket flange thickness; read only when the driver is rear-mounted
 
   // ---- optional: other ----
-  "leakageQl" : 100,       // leak between the cone's two sides (porous surround/dust cap); absent or 0 = 100
+  "leakageQl" : 100,       // leak between the cone's two sides: phase plug (confirmed case), porous surround or dust cap; lower = leakier; absent or 0 = 100
   "softBasket": false      // true = stamped/plastic basket (wall modes only); absent = die-cast
   // "outlineM": [[r, z], ...]  // traced basket profile in metres; FFS writes it from a DXF -- don't generate
   // "ignoreLeInResponse"       // obsolete, found in old exports; ignored -- don't write it
 }
 ```
 
-The values in both examples are invented; they are not the datasheet of any real driver.
+## The `.ffspr` passive radiator file
+
+Like `.ffsdrv`: one flat JSON object, the name is the file name. Example:
+[examples/format-example.ffspr](examples/format-example.ffspr).
+
+```jsonc
+{
+  "sd"  : 220.0,   // effective area, cm^2            (required)
+  "mms" : 90.0,    // moving mass, g                  (required)
+  "fs"  : 20.0,    // free-air resonance, Hz          (required)
+  "qms" : 8.0,     // mechanical Q                    (required)
+  "addedMassG" : 0,          // extra mass bolted on to tune it down, g (default 0)
+  "xmaxMm" : 15,             // linear excursion, one-way peak, mm (default 0 = not given)
+  "cutoutDiameterM" : 0.186, // baffle cutout diameter, m (build plan only)
+  "softBasket" : false       // true = stamped/plastic basket (wall modes only)
+}
+```
+
+The values in all examples are invented; they are not the datasheet of any real driver.
