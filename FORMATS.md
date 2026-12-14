@@ -5,6 +5,7 @@ them from their own tools: a spreadsheet, a script, a Hornresp workbook.
 
 - [`.ffs`](#the-ffs-document): a cabinet (walls, drivers, settings)
   - [more: tapered side walls, tube ports, passive radiators, stuffing](#more-tapered-side-walls-tube-ports-passive-radiators-stuffing)
+  - [crossover: amplifier resistance, passive parts, active filters](#crossover-amplifier-resistance-passive-parts-active-filters)
 - [`.ffsdrv`](#the-ffsdrv-driver-file): one driver
 - [`.ffspr`](#the-ffspr-passive-radiator-file): one passive radiator
 
@@ -88,7 +89,8 @@ vent in this example: a bass-reflex box with its vent drawn as a channel along t
   "baffleStepEnabled"     : true   // diffraction of the cabinet's front (default false = free-field 4pi)
   // Optional "sectionView": "top" = the drawing is a TOP view (depth then is the height); absent = side view.
   // Tube ports, passive radiators, tapered side walls, stuffing: see the next section.
-  // Everything else FFS writes (braces, corner lines, crossovers, curves, snapshots, view settings,
+  // Crossovers: see the crossover section below.
+  // Everything else FFS writes (braces, corner lines, wiring, curves, snapshots, view settings,
   // the "!" banner FFS puts first for the Finder icon) is optional and best left to FFS.
 }
 ```
@@ -169,6 +171,81 @@ A **passive radiator** is placed exactly like a driver; its `parameters` are the
 
 Not described here, because they are still changing: braces, corner channels, board cutouts, stuffing mats.
 To see how FFS writes something, draw it in FFS, save, and look into the file.
+
+## Crossover: amplifier resistance, passive parts, active filters
+
+Each driver can carry its own `"crossover"`, next to `"parameters"`. It sits between the amplifier and
+the voice coil: first the active filter (if on), then the passive ladder (if on). Leave the key out and
+the coil hangs directly on the amplifier, with the drive voltage `driveVoltageV`.
+
+**The amplifier's output resistance** (Hornresp's `Rg`) has no key of its own. Write it as a resistor in
+series. Include the cable, if you know it.
+
+```jsonc
+"drivers" : [
+  { "id" : "...", "panelID" : "...", "t" : 0.35, "facing" : "left", "parameters" : { ... },
+    "crossover" : {
+      "passiveEnabled" : true,     // ALWAYS write both switches (see below)
+      "activeEnabled"  : false,
+      "rungs" : [
+        { "series" : { "single" : { "_0" : { "kind" : "r", "value" : 0.1 } } },   // Rg = 0.1 ohm
+          "shunt"  : { "empty" : {} } }
+      ]
+    } }
+]
+```
+
+**Passive ladder.** `rungs` holds up to three rungs, amplifier side first. Each rung has a `series` part
+(in line with the coil) and a `shunt` part (across the line, after the series part). Both keys are
+required; an unused one is `{ "empty" : {} }`.
+
+| part | JSON | |
+|---|---|---|
+| none | `{ "empty" : {} }` | |
+| one element | `{ "single" : { "_0" : E } }` | |
+| two elements | `{ "pair" : { "_0" : E, "_1" : "series", "_2" : E } }` | `"_1"`: `"series"` or `"parallel"` |
+
+An element `E` is `{ "kind" : "r", "value" : 0.1 }`, with `kind` `"r"` (ohm), `"l"` (mH) or `"c"` (µF).
+A coil's DC resistance is an `"r"` in series with it (a `pair`). Example, a 2nd-order low-pass
+plus Rg:
+
+```jsonc
+"rungs" : [
+  { "series" : { "pair" : { "_0" : { "kind" : "r", "value" : 0.1 }, "_1" : "series",
+                            "_2" : { "kind" : "l", "value" : 2.2 } } },          // Rg + 2.2 mH
+    "shunt"  : { "single" : { "_0" : { "kind" : "c", "value" : 330 } } } }       // 330 µF across
+]
+```
+
+**Active filter.** A chain of blocks before the amplifier (voltage gain only; the amplifier then drives
+the passive ladder and the coil):
+
+```jsonc
+"crossover" : {
+  "passiveEnabled" : false,
+  "activeEnabled"  : true,
+  "activeFilter" : { "stages" : [
+    // first five keys required in every block
+    { "type" : "lowpass", "order" : 4, "frequencyHz" : 80, "q" : 0.7071, "enabled" : true,
+      "alignment" : "Linkwitz-Riley" },          // or "Butterworth"; absent = one bare section (order 1 or 2, with q)
+    { "type" : "gain",    "order" : 2, "frequencyHz" : 100, "q" : 0.7071, "enabled" : true, "gainDB" : -3 }
+  ] }
+}
+```
+
+| `type` | reads |
+|---|---|
+| `"lowpass"`, `"highpass"` | `order`, `frequencyHz`; with `alignment`: Butterworth order 2..8, Linkwitz-Riley 2/4/6/8; without: order 1 or 2 with `q` |
+| `"peaking"` | `frequencyHz`, `q`, `gainDB` |
+| `"gain"` | `gainDB` |
+| `"delay"` | `delayMs` |
+| `"linkwitzTransform"` | `frequencyHz` + `q` (the box now), `targetHz` + `targetQ` (the target) |
+
+Both parts can be on at once. **Write `passiveEnabled` and `activeEnabled` both, always:** a file with
+only `activeEnabled` is read as an old-style crossover with everything off.
+
+Several drivers on one amplifier channel (series/parallel, a crossover for the whole group) are
+described by `"wiring"`. Draw them in FFS and look into the saved file.
 
 ## The `.ffsdrv` driver file
 
