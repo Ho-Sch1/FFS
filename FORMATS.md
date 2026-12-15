@@ -5,6 +5,7 @@ them from their own tools: a spreadsheet, a script, a Hornresp workbook.
 
 - [`.ffs`](#the-ffs-document): a cabinet (walls, drivers, settings)
   - [more: tapered side walls, tube ports, passive radiators, stuffing](#more-tapered-side-walls-tube-ports-passive-radiators-stuffing)
+  - [braces: flat braces and ribs](#braces-flat-braces-and-ribs)
   - [crossover: amplifier resistance, passive parts, active filters](#crossover-amplifier-resistance-passive-parts-active-filters)
 - [`.ffsdrv`](#the-ffsdrv-driver-file): one driver
 - [`.ffspr`](#the-ffspr-passive-radiator-file): one passive radiator
@@ -74,6 +75,9 @@ vent in this example: a bass-reflex box with its vent drawn as a channel along t
                             // with left = (-dy, dx) for d = b - a. Wall A runs (0,0) -> (0,0.37), i.e. +y,
                             // so left = (-1, 0) = out of the box. Pick the side that is outside.
       "name"    : "Woofer", // optional label
+      // optional "rearMounted" : true = mounted from BEHIND its wall (tapped horns, drawn slots): the rim sits at
+      //   the wall's inner face and the cutout bore stands as air in front of the cone -- counts in the simulation.
+      //   Left out = flush with the outer face.
       "parameters" : {      // exactly the content of an .ffsdrv file (see the .ffsdrv section below); required: fs qms re le sd bl mms
         "fs" : 38.0, "qms" : 4.5, "re" : 5.6, "le" : 0.80, "sd" : 220.0, "bl" : 9.8, "mms" : 28.0,
         "xmaxMm" : 6.5,
@@ -169,8 +173,47 @@ A **passive radiator** is placed exactly like a driver; its `parameters` are the
 ]
 ```
 
-Not described here, because they are still changing: braces, corner channels, board cutouts, stuffing mats.
+Not described here, because they are still changing: corner channels, board cutouts, stuffing mats.
 To see how FFS writes something, draw it in FFS, save, and look into the file.
+
+## Braces: flat braces and ribs
+
+A brace takes air out of the box (the simulation debits its volume where it stands) and stiffens the walls
+(wall modes, 3D Field, STEP export). Two kinds, both in the list `"braces"`:
+
+- a **flat brace** is a board lying PARALLEL to the drawing, somewhere in the undrawn depth: a window
+  brace, a shelf brace with holes. You give its outline in the section and its thickness;
+- a **rib** stands SQUARE on the undrawn side walls: drawn like a wall (centreline + thickness), standing
+  `reachM` from the side wall into the depth.
+
+In the bass-reflex box of the first example, a window brace in the middle of the depth plus a rib on both
+side walls:
+
+```jsonc
+"braces" : [
+  { "id" : "00000000-0000-0000-0000-0000000000E1",   // flat brace
+    "thicknessM" : 0.019,     // its thickness along the depth
+    // outer ring in the section, m; the last point joins the first (do not repeat it). It may overlap the walls.
+    "outline" : [[0.0095, 0.0095], [0.3095, 0.0095], [0.3095, 0.3605], [0.0095, 0.3605]],
+    // optional: openings, each a ring inside the outline (here one window 0.20 x 0.25 m)
+    "holes" : [[[0.06, 0.06], [0.26, 0.06], [0.26, 0.31], [0.06, 0.31]]]
+    // optional "count" : 2 = two such boards, at the thirds of the depth (n boards: n + 1 equal parts); default 1
+    // optional "depthOffsetM" : 0.05 = count 1: moved that far off the middle of the depth (toward the viewer);
+    //   count 2: both boards that far off the middle, one each way. Left out = centred / at the thirds.
+  },
+  { "id" : "00000000-0000-0000-0000-0000000000E2",   // rib
+    "thicknessM" : 0.019,     // board thickness in the section
+    "rib" : { "a" : [0.16, 0.0095], "b" : [0.16, 0.3605],   // centreline, like a wall's
+              "reachM" : 0.05 }  // how far it stands into the depth from EACH side wall (both sides by default)
+    // no "outline" for a rib: FFS builds it from the centreline and thickness
+    // optional in "rib": "layers" : ["back"] / ["front"] = one side wall only; ["back", "middle", "front"] adds a bar
+    //   as wide as the reach in the middle of the depth. "full" : true = through the whole depth (a board of its own).
+  }
+]
+```
+
+FFS can also write rib parts through the whole depth (`parts`, a ring frame) and bevels (`bevels`); draw
+those in FFS rather than writing them.
 
 ## Crossover: amplifier resistance, passive parts, active filters
 
