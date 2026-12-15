@@ -27,7 +27,7 @@ This tapped horn to open: [TRL.ffs](examples/TRL.ffs)
 
 ### See it in 3D
 
-The drawing becomes a 3D cabinet at a key press: turn it, cut it open, look inside. A good way to
+Press K and the drawing becomes a 3D cabinet: turn it, cut it open, look inside. A good way to
 get a feel for the build — and the boards can be dragged right there.
 
 ![3D view of a folded horn](images/05-3d.png)
