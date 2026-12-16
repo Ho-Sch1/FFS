@@ -114,3 +114,6 @@ are especially welcome.
 
 FFS is free for non-commercial use under the
 [PolyForm Noncommercial License 1.0.0](LICENSE). The source code is not public.
+
+For commercial use, for example designing cabinets you sell, please get in touch first:
+send me a private message on diyAudio ([knorke](https://www.diyaudio.com/community/members/knorke.23750/)).
