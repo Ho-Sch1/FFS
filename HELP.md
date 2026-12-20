@@ -88,7 +88,8 @@ FFS works out inside from outside by itself. New walls get the **Board** thickne
 - **Off** (<kbd>H</kbd>): a selected wall (or several), brace, corner slot, port, passive radiator or stuffing can be
   switched off with the **Off** button in its row. It stays in the drawing, pale, keeps its joints and moves along like
   any other part, but the curves, the 3D Field and every export leave it out: a quick A/B check of a modification.
-  A port or radiator on an off wall is off with it. Click a pale wall to pick everything switched off with it, then
+  A port or radiator on an off wall is off with it. With walls selected, <kbd>Shift</kbd>/<kbd class="mod">⌘</kbd>+click
+  a stuffing adds it to the group, so a stub and its filling go off and on together. Click a pale wall to pick everything switched off with it, then
   **Off** again to switch it back on. A wall carrying a driver stays on (switch a driver off in the Wiring strip).
   Saved with the document.
 - **Glue**: a board pushed flat against another board's face is glued to it (an orange line along the joint)
@@ -241,21 +242,97 @@ just the place where the walls stop. FFS closes the outline the way you would re
 end to the next, and shows where it did with a **thin green line**. Check those first when a curve
 looks wrong.
 
-Where the green line is not what you mean — a chamfered corner, a board that overhangs — draw an
-**Edge** with the **Trim** tool (press it again until Edge is picked; two clicks). Your edge wins, and it sticks to the walls it was drawn onto.
+Where the green line is not what you mean — a chamfered corner, a board that overhangs — draw the edge yourself: the
+[Trim tool](#h-trim)'s form **Edge**.
 
-The Trim tool starts on **Corner**: two clicks draw a line beside a board, parallel to it.
+<a id="h-trim"></a>
+
+## Trim tool
+
+The Trim tool shapes what the walls leave: corners, the enclosure's edge, openings in a board. It has three forms,
+**Corner**, **Edge** and **Cutout**; press the tool again, or pick one in the property row.
+
+### Corner
+
+Two clicks draw a line beside a board, parallel to it.
 Think of the line as lying on the side wall: it is the edge of a triangular channel in the corner between that board
-and the side walls, closed off by a 45° board: a **corner slot**. Its distance to the board is the channel's width. The ends run on by
+and the side walls, closed off by a 45° board: a **corner slot**. Its distance to the board is the channel's width.
+
+The ends run on by
 themselves to boards near them and are closed there; drawn past the middle of a board, an end goes through it
 and makes a corner port (or a slot into the next chamber). An end left in the air opens into the box; tick **Cap A** / **Cap B** in the card to close it
-there (a stub). Drag a cap to move that end; the corner stays on it. Ends catch on board faces, inner or outer. Drag the line itself sideways to change the width: with the card's
+there (a stub). Drag a cap to move that end; the corner stays on it. Ends catch on board faces, inner or outer.
+
+Drag the line itself sideways to change the width: with the card's
 **chain** closed the depth follows and the slant stays, with the chain open the depth stays (a wide, flat wall in a horn mouth). Drag the
 face of one with both ends free (a stub) to slide it whole along its board. A selected line shows
-its width and length as measures you can type (Measures on). While drawing, a square marks an end caught on a board, and the
+its width and length as measures you can type (Measures on).
+
+While drawing, a square marks an end caught on a board, and the
 pointer says what each end does. The line sticks to its boards: move them and it comes along. The board beside it is chosen when you draw (the nearest one)
-and stays, also in a narrow channel with another wall close by; for the other wall, delete the line and draw it nearer to that one. Closed at both ends it is a **corner wall** with dead space behind it (a horn mouth, a tapered corner). The 3D view
+and stays, also in a narrow channel with another wall close by; for the other wall, delete the line and draw it nearer to that one.
+
+Closed at both ends it is a **corner wall** with dead space behind it (a horn mouth, a tapered corner). The 3D view
 shows the channel's inside and, at a corner port, the opening in the board.
+
+### Edge
+
+Two clicks set where the enclosure ends, if the [green line](#h-mouth) FFS found is not the one you mean. Your edge wins,
+and it sticks to the walls it was drawn onto.
+
+### Cutout
+
+An opening cut through a side wall or out of a board's face, drawn corner by corner or imported as DXF: see
+[Cutouts](#h-cutouts).
+
+<a id="h-cutouts"></a>
+
+## Cutouts
+
+A cutout is a polygon cut out of a board's face or through a side wall: a window in a divider, slots in a flare, a vent
+in a side wall, a notch at a board's edge. Draw it with the [Trim tool](#h-trim), form **Cutout**. A cutout between two chambers joins them; a cutout to the outside is a mouth.
+
+### In a side wall
+
+In the drawing, click the corners; a click on the first closes the cutout, a half begun on the mirror axis closes back on
+it (the axis adds the other half). Corners catch on the boards as walls do. **Back**, **Both** or **Front** in the
+tool's card says which side walls it goes through, as for a side-wall mat. In the drawing it shows as a thin dashed
+outline.
+
+### On a board's face
+
+Open the 3D view (Trim › Cutout stays on). Over a face you can pick, the pointer is a hand: click a board's face (or a
+side wall) and it becomes the **work plane** — you look at it square on, whatever stands in front is cut away, the face
+is tinted and its outline dashed, and the card's **Board face** / **Side wall** button is lit. Now the pointer is a
+crosshair: click the corners, a click on the first closes. Corners catch on the side walls' faces, the board's ends,
+existing corners and the cutouts of a neighbouring board where it meets this face, so a cutout around a corner lines up.
+**Mirror depth** and **Mirror length** (lit = on) show the board's middle as a dash-dot line: draw one half, starting on
+the line; a click back on the line closes it and the other half is added.
+**Esc** drops the corners drawn so far, the next Esc (or a click on the lit button, or beside the face) leaves the work
+plane.
+
+### Import DXF
+
+**Import DXF** in the tool's card brings in a cutout shaped in a CAD tool: rounded corners, a staggered row of slots.
+Make a DXF for just this cutout: every closed outline in it is cut out, on any layer (unit: the file's, else mm). It
+lands in the middle of the work plane's board face, else on the side walls chosen (Back, Both or Front; Front by default), as ONE cutout,
+already picked: drag an edge, Nudge or type XY's All to place it. Its card counts the **Pieces**; **Ungroup** lets each
+piece go on its own.
+
+### Editing
+
+Esc or the Select tool picks the cutout drawn last. With the Select tool, in the drawing (side walls) or the 3D view:
+click a cutout's edge to pick it, drag the edge to move the whole cutout (the grabbed edge's corners catch, ⌥ frees),
+drag a corner, double click the edge for a new corner, Shift/⌘ adds corners to move together. **Delete** removes the
+picked corner, else the cutout. The card's **XY** types its corners (a ring marks the one you type) or **All**.
+A picked side-wall cutout moves to **Back**, **Both** or **Front** in its card (Both adds its twin on the other side wall);
+on a board, switching **Mirror depth** / **Mirror length** on adds its twin, off takes it away. A corner dragged, added
+or deleted takes its twin along. The switches stay with the cutout: picked again later, it is still mirrored.
+A cutout lying across the mirror line that is not exactly symmetric (an imported one only looks it, a corner without its
+twin) asks which half stays, **Keep left** / **Keep right** (or top / bottom) as you see it; the other half becomes its mirror
+image, and you are told how far corners move. An imported cutout starts unmirrored: switch a mirror on to edit it symmetric.
+The wall's card counts a board's cutouts and **Remove cutouts** takes them all off; the side walls' card does the same
+for theirs.
 
 <a id="h-depth"></a>
 
@@ -296,8 +373,13 @@ The Stuffing tool has three forms; press the tool again, or pick one in the prop
 - **Side**: a mat lying on the undrawn side walls. Click its corners, click the first again to close; set its
   **Thickness** and whether it lies on both side walls or one.
 
-Each takes **Fibre** (polyester wadding, wool: set by its density) or open-cell **Foam** (PU egg crate,
-melamine: set by its pore size, ~200 µm and ~120 µm). The values in the tool's row are for what you place next; a
+Each takes **Fibre**, set by its density, or open-cell **Foam**, and a class that points it the right way:
+
+- Fibre: **Wadding** for polyester fill (Sonofil and the like), **Dense** for dense polyester mats (Bondum and the
+  like), **Mineral** for glass or rock wool.
+- Foam: **PU** for egg crate and acoustic foam, **Melamine** for Basotect.
+
+Pick the class closest to your material. The values in the tool's row are for what you place next; a
 selected piece shows its own. Densities land in the right range (10 kg/m³ is a light fill), but judge the
 **trend** as you add or remove material, not the absolute amount.
 
@@ -452,7 +534,8 @@ frequency; ~0.08 bare, 0.12–0.2 furnished).
 
 **Stack** in the document row opens a grid: the cabinet seen from the front, the drawn box in the middle. Click a cell
 to add an identical box there (rows up, columns along the depth), click again to remove it; **One box** clears the
-stack. The boxes touch and are solved as one system. The SPL is the whole stack's, the mic aims at its centre; impedance and excursion are the drawn box's. The
+stack. The boxes touch and are solved as one system. Every box gets the same voltage and filter, as if each had
+its own amplifier; the watts in the document row are per box. The SPL is the whole stack's, the mic aims at its centre; impedance and excursion are the drawn box's. The
 copies show pale in the drawing and the 3D view. The button is **green** while a stack is on. Not computed in room
 mode, and the 3D field and wall modes see one box.
 
@@ -518,6 +601,7 @@ with 0° up and the cabinet in the middle.
   at once make a family. **Restore** carries on from that state (Undo takes it back); the design as it stood joins the list first as "before restore", unless a snapshot already holds it. × deletes one.
 - **Measurements**: drop `.frd`, `.zma`, `.ffscurve`, REW or Boundary Lab
   `.txt` files onto the page and they are drawn dashed in their graph.
+- **Notes** (the sheet after the snapshots' +): free text saved with the document — author, source, licence, ideas for later. Lines on the sheet = the document has notes.
 - The **curves** button under a graph's title lists its overlays (measurements, 3D runs, snapshots): click a name
   to hide or show it, set a level offset (SPL), × removes it. Overlays are saved with the document.
 
@@ -648,6 +732,8 @@ A depth of 0 is one plate over the outline (a knock test); boards without enclos
 
 - **Open** / **Save**, or drop an `.ffs` anywhere on the page. The file holds the drawing, the
   overlays and the snapshots; view settings stay out. Unsaved changes ask before the page is closed.
+  In the browser Save always asks for the name: keep it to replace the file, change it for a new one. The Mac app
+  writes back into the open file; **Save As** (<kbd>⇧</kbd><kbd class="mod">⌘</kbd><kbd>S</kbd>) asks for a new one.
 - **Export** is a small menu:
   - **Print drawing** prints the drawing as it stands, with its dimension lines, on a light background and
     nothing selected; the print dialog's **Save as PDF** makes a file of it. For exact outlines use the
@@ -677,15 +763,17 @@ A depth of 0 is one plate over the outline (a knock test); boards without enclos
 panel: every board as its outline, every corner dimensioned from the nearest edge of the panel's blank.
 Where two boards meet in a corner it is drawn mitred — the outer and inner corner are what a butt joint
 needs as well, so the joint stays your choice. Each driver, port and radiator shows its cutout
-diameter, which you can type right on the sheet (it is saved with the element). **Print** prints the
+diameter, which you can type right on the sheet (it is saved with the element). A side-wall cutout is drawn on the
+side panel in red, its corners dimensioned; the braces show dashed where they sit behind it, dimensioned too. **Print** prints the
 sheet alone, **Back** or <kbd>Esc</kbd> returns.
 
-**Side \| Front \| Both \| Braces** picks the page. The **front** is the box as the listener sees it, beside the
+**Side \| Front \| Both \| Parts** picks the page. The **front** is the box as the listener sees it, beside the
 side view and lined up with it, so a height reads straight across. It adds what the side cannot show: where each cutout
 sits across the depth, and the width. A slanted board shows its cutouts foreshortened; boards standing on the front
-from behind are dashed; a mouth is an opening. **Front** alone dimensions both ways, for printing the baffle on its
-own. **Braces** shows every brace as a cut part in true shape (a rib as its profile, bevels included), identical
-parts counted (2 × 19 mm), drilled holes as a circle with its diameter.
+from behind are dashed; a mouth is an opening; a board cutout in the front shows as drawn. **Front** alone dimensions both
+ways, for printing the baffle on its own. **Parts** shows every brace as a cut part in true shape (a rib as its profile, bevels
+included), identical parts counted (2 × 19 mm), drilled holes as a circle with its diameter, and every board with cutouts as
+its face (length × depth, the back side wall on top) with the cutouts in it.
 
 It is also a quick **geometry check**: an end that sits a millimetre off — two walls at an opening that should
 line up — shows up as its own dimension, where the drawing looked fine.
@@ -693,9 +781,11 @@ line up — shows up as its own dimension, where the drawing looked fine.
 It works best for **simple cabinets**. With slanted walls, many boards meeting at one point or a folded horn,
 the dimensions pile up and angles are not dimensioned. Then use **Save DXF** (or SVG) and dimension it in a CAD
 program: the drawing lands there 1:1 in millimetres, every board's outline on layer BOARDS, the mitre and T-joint lines
-on layer JOINTS (hide it and extend the faces for a butt joint), each cutout two cross lines (layer CUTOUTS). The DXF
+on layer JOINTS (hide it and extend the faces for a butt joint), each cutout two cross lines (layer CUTOUTS), the side-wall cutouts on FFS_CUTOUT (both side walls), FFS_CUTOUT_FRONT and
+FFS_CUTOUT_BACK, the braces where they sit on BRACE_POSITIONS. The DXF
 always holds **everything**, whatever page the sheet shows, each view on layers of its own: the front on
-FRONT_BOARDS, FRONT_JOINTS, FRONT_CUTOUTS, FRONT_OPENINGS and FRONT_HIDDEN, the brace parts on BRACES. Splitting parts,
+FRONT_BOARDS, FRONT_JOINTS, FRONT_CUTOUTS, FRONT_OPENINGS and FRONT_HIDDEN, the brace parts on BRACES, the boards with
+cutouts on BOARD_PARTS. Splitting parts,
 joints and steps for building is the CAD program's job.
 
 **STEP** (under **Export**) writes the cabinet as one closed solid for a CAD program (3D print, render, a
@@ -714,7 +804,9 @@ drawing (one Undo; drivers and ports go with the old walls). Prepare a **simple 
 walls, each board as its two faces (loose lines are fine, mitre and butt-joint lines may stay), no cutout drawn as a
 gap — a gap is an opening. A curved wall goes on a layer named **FFS_CENTERLINE** as one centerline; then the plan's
 bar asks how long its straight pieces may be. A file that names no unit gets one by its size, and the bar lets you
-change it. FFS's own DXF comes back as its side view.
+change it. FFS's own DXF comes back as its side view. Side-wall cutouts travel too: they sit on the layers
+**FFS_CUTOUT** (both side walls), **FFS_CUTOUT_FRONT** or **FFS_CUTOUT_BACK** as closed outlines — reshape them in
+CAD (round corners are fine) and import the file again.
 
 # Reference
 
@@ -769,7 +861,7 @@ Undo / Redo
 
 <td>
 
-Open / Save a document (Safari keeps <kbd class="mod">⌘</kbd> <kbd>O</kbd> for itself: use the Open button or drop the file)
+Open / Save a document; Mac app: with <kbd>⇧</kbd> Save As (Safari keeps <kbd class="mod">⌘</kbd> <kbd>O</kbd> for itself: use the Open button or drop the file)
 </td>
 
 </tr>

@@ -148,7 +148,8 @@ lining of fibre fill on the back wall. Keys already explained above are not comm
 
   // ---- stuffing ----
   // A region grows from "seedPoint" through the air up to "extentM" (measured along the air, not through walls).
-  // Fibre fill (polyester wadding) by its density in kg/m^3; open-cell foam instead: "foamPoreM" = median pore size, m.
+  // Fibre fill by its density in kg/m^3: polyester wadding, or with "fiberClass" : "dense" (firm polyester mat) |
+  // "mineral" (glass or rock wool). Open-cell foam instead: "foamPoreM" : 0.0002 (PU) | 0.00015 (melamine).
   // With "liningThicknessM" it is a LINING: only that thick along the walls, and extentM then runs along the wall.
   "stuffingRegions" : [
     { "id" : "00000000-0000-0000-0000-0000000000A1",
