@@ -10,7 +10,7 @@ https://github.com/user-attachments/assets/fc37197e-d6a9-442b-84b9-b6998098486a
 
 The box from the video to open and play with: [vented.ffs](examples/vented.ffs)
 
-**[→ Download](#download)** · free for non-commercial use ·
+**[→ Download](#download)** · **[Run it in the browser](https://ho-sch1.github.io/FFS/)** · free for non-commercial use ·
 any browser (Windows, Linux, Mac) or as a Mac app · [Help](HELP.md) · [Tips](TIPS.md) · [File formats](FORMATS.md)
 
 ## Key features
@@ -90,8 +90,11 @@ overlays · plans, DXF and STEP export.
   Linux, Mac). Nothing is installed, nothing is uploaded; it works offline.
 - **FFS-x.y.z.zip** — the Mac app (macOS 14 or later, Apple silicon and Intel). Same program; it runs
   the 3D field natively and faster.
+- **[In the browser](https://ho-sch1.github.io/FFS/)** — the latest FFS Lite without a download. Your
+  documents stay on your computer here too. [Older versions](https://ho-sch1.github.io/FFS/versions/)
+  are there for comparison.
 
-On a tablet (Android, iPadOS) the Lite runs in the browser with a mouse attached; the interface is not
+On a tablet (Android, iPadOS) use the browser version with a mouse attached; the interface is not
 made for touch.
 
 **First start of the Mac app:** the app is not signed by Apple, so macOS blocks it the first time.

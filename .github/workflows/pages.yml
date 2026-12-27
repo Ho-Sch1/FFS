@@ -1,0 +1,51 @@
+# FFS Lite in the browser: / = latest release, /<version>/ = each published release, /versions/ = the list.
+# Built from the releases' FFS-Lite zips; nothing is stored in the repository.
+name: Pages
+on:
+  release:
+    types: [published, edited, deleted]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Collect the releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          mkdir -p site/versions
+          latest=$(gh release view --json tagName --jq .tagName)
+          {
+            echo '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+            echo '<title>FFS Lite: all versions</title><style>body{font:16px system-ui;margin:3em auto;max-width:36em;padding:0 1em;color-scheme:light dark}</style>'
+            echo '<h1>FFS Lite: all versions</h1><p>Older versions are here for comparison. Do not save a newer document in them: what they do not know can get lost.</p><ul>'
+          } > site/versions/index.html
+          gh release list --exclude-drafts --exclude-pre-releases --limit 100 --json tagName,publishedAt \
+            --jq '.[] | "\(.tagName) \(.publishedAt[:10])"' > releases.txt
+          while read -r tag date; do
+            v=${tag#v}
+            gh release download "$tag" --pattern "FFS-Lite-*.zip" --output lite.zip --clobber
+            mkdir -p "site/$v"
+            unzip -p lite.zip FFS-Lite.html > "site/$v/index.html"
+            note=""; if [ "$tag" = "$latest" ]; then note=" (latest)"; fi
+            echo "<li><a href=\"../$v/\">FFS Lite $v</a>, $date$note</li>" >> site/versions/index.html
+          done < releases.txt
+          echo '</ul>' >> site/versions/index.html
+          cp "site/${latest#v}/index.html" site/index.html
+          ls -lR site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
