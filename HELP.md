@@ -27,7 +27,7 @@ Everything runs in this page, on your computer. Nothing is uploaded; the file wo
   air volume, **Qtc** and its corner frequency for a closed box, **fb** for a vented one.
 - **Property row** under it: the fields of whatever is selected, or of the tool in hand. With nothing selected it is
   the [document row](#h-document). Groups such as **Box** or **T/S** fold open as a card.
-- **Drawing** on the left with the tool strip; warnings appear at its top.
+- **Drawing** on the left with the tool strip; warnings (red) and hints (grey) appear at its foot.
 - **Graphs** on the right: SPL, impedance, excursion, and Max output (folded).
 - Bottom left of the drawing: the [wiring and filter](#h-filters) buttons; bottom right the
   **Panes** button (B): the drawing alone, the graphs alone, both.
@@ -564,7 +564,8 @@ The mesh view shows the boxes the run hears. Wall modes are one box's.
 ## Graphs
 
 - **SPL**: the thick **Total** is what the mic hears; every radiating opening — cone, port,
-  mouth, radiator — has its own thin curve, so you can see what cancels what. With the **off-axis family**
+  mouth, radiator — has its own thin curve, so you can see what cancels what. A mouth that
+  runs over the edges of the box is one curve. With the **off-axis family**
   (the **0°** picker on the right of the document row) the thin curves give way to Total from further angles: the mic
   turns sideways round the cabinet, horizontally about the listening reference, at the listening distance.
   **60°** = 15°, 30°, 60°; **90°** adds 90°; **180°** = every 30° round to the back. The other side is
@@ -790,11 +791,11 @@ side panel in red, its corners dimensioned; the braces and the slanted boards of
 sheet alone. The wheel or a pinch zooms at the cursor, dragging moves the sheet, **Fit** at the top right or a double click shows all of it again;
 **Back** or <kbd>Esc</kbd> returns.
 
-**Side \| Front \| Both \| Parts** picks the page. The **front** is the box as the listener sees it, beside the
+**Side \| Front \| Both \| Parts** picks the page (**Top** instead of Side when the Box card's View is Top). The **front** is the box as the listener sees it, beside the
 side view and lined up with it, so a height reads straight across. It adds what the side cannot show: where each cutout
 sits across the depth, and the width. A slanted board shows its cutouts foreshortened; boards standing on the front
 from behind are dashed; a mouth is an opening; a board cutout in the front shows as drawn, a corner port as its triangle; a corner channel behind an open mouth shows its slanted board. **Front** alone dimensions both
-ways, for printing the baffle on its own. **Parts** shows every brace as a cut part in true shape (a rib as its profile, bevels
+ways, for printing the baffle on its own. **Parts** (there once the box has any) shows every brace as a cut part in true shape (a rib as its profile, bevels
 included), identical parts counted (2 × 19 mm), drilled holes as a circle with its diameter, and every board with cutouts as
 its face (length × depth, the back side wall on top) with the cutouts and the holes of its drivers and ports in it. The slanted
 board of a corner channel is a part too: its larger face, the edge at the side wall on top, the smaller face dashed, the
@@ -866,7 +867,9 @@ The gear in the top bar. These belong to this browser, not to a document:
 - **Nudge**: how far the arrow keys move the selection (default 2 mm, with <kbd>Shift</kbd> 10 mm): a corner or
   wall (joined walls follow as in a drag), a driver, port or passive radiator along its wall (in the side wall
   freely), a rib's end, a layer brace's picked corners or a corner slot's picked part. Nudging never snaps; a run of presses is one undo step.
-- **Curve export**: where the export grid starts and how many points per octave (see [Files](#h-files)).
+- **New drawings** (folded): board thickness, depth and material a new, empty drawing starts with; opened files keep
+  their own. **Flared ports**: every newly placed port starts flared.
+- **Curve export** (folded): where the export grid starts and how many points per octave (see [Files](#h-files)).
 - **Shortcuts**: click a field and press the new key (the arrow keys too, so Nudge can sit elsewhere).
 
 <a id="h-keys"></a>
