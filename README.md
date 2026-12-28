@@ -101,7 +101,7 @@ made for touch.
 Double-click it once, then open System Settings › Privacy & Security, scroll down and click
 **Open Anyway**. From then on it opens normally.
 
-Every release lists its changes on the [releases page](../../releases). How to use it: the [Help](HELP.md),
+What changed from version to version: the [Changelog](CHANGELOG.md). How to use it: the [Help](HELP.md),
 the same text as the program's own Help page.
 
 ## Tips
