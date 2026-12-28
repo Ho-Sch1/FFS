@@ -1,5 +1,6 @@
 # FFS Lite in the browser: / = latest release, /<version>/ = each published release, /versions/ = the list.
 # Built from the releases' FFS-Lite zips; nothing is stored in the repository.
+# Every release needs a commit of its own here: Pages skips a second deployment of the same commit and reports success.
 name: Pages
 on:
   release:
