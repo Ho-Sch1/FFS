@@ -148,6 +148,11 @@ lining of fibre fill on the back wall. Keys already explained above are not comm
 
   // ---- stuffing ----
   // A region grows from "seedPoint" through the air up to "extentM" (measured along the air, not through walls).
+  // "seedPoint" is not calculated from anything: it is the spot you click when you place stuffing in FFS. Same
+  // coordinates as the walls (absolute, m, y down), but it must lie in the AIR, not on a wall's centerline: a volume
+  // fill seeded inside the wood does nothing. "extentM" is a radius, not a diameter. To fill a piece of a channel: seed midway
+  // between its two walls, extentM = about half the piece's length; several regions in a row for a longer one.
+  // Where regions overlap, the nearer seed wins; densities do not add up.
   // Fibre fill by its density in kg/m^3: polyester wadding, or with "fiberClass" : "dense" (firm polyester mat) |
   // "mineral" (glass or rock wool). Open-cell foam instead: "foamPoreM" : 0.0002 (PU) | 0.00015 (melamine).
   // With "liningThicknessM" it is a LINING: only that thick along the walls, and extentM then runs along the wall.
