@@ -44,3 +44,15 @@ Heavily braced Onken-style enclosure using a Faital Pro 18XL1800-8. 800 × 666 �
 To open: [FOnken.ffs](examples/FOnken.ffs)
 
 *Design: H. Schibalsky, 2026, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).*
+
+## CSR (Corner Slot Reflex)
+
+Compact subwoofer with corner slot vents, using a Faital Pro 12PR320-8. 600 × 600 × 600 mm, tuned to about 38 Hz.
+
+| Drawing | 3D |
+|---|---|
+| ![The CSR in the drawing, with its curves](images/csr-draw.png) | ![The CSR in 3D, with the four corner slots](images/csr-3d.png) |
+
+To open: [CSR.ffs](examples/CSR.ffs)
+
+*Design: H. Schibalsky, 2026, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).*
