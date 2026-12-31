@@ -80,7 +80,7 @@ value at any spot.
 
 Wall modes of the panels · listening room and
 boundary placement · off-axis curves and polar diagram · a driver library · measurements as
-overlays · plans, DXF and STEP export.
+overlays · plans, DXF and STEP export · the cross-section curve of a horn or line.
 
 ## Download
 
