@@ -18,7 +18,7 @@
   ],
   "createdWith": "0.9.5",
   "savedWith": "0.9.5",
-  "notes": "CSR.ffs  600 x 600 x 600 mm  Faital Pro 12PR320-8\n≈ 37 kg\n\nCompact subwoofer with corner slot vents.\n\nDesign: H.Schibalsky, 2026\nLicense: CC BY-NC-SA 4.0\nhttps://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "notes": "# Design Notes\n\nCSR.ffs  600 x 600 x 600 mm  Faital Pro 12PR320-8\n≈ 37 kg\n\nCompact subwoofer with corner slot vents.\n\nDesign: H.Schibalsky, 2026\nLicense: CC BY-NC-SA 4.0\nhttps://creativecommons.org/licenses/by-nc-sa/4.0/",
   "activeFilterShared": false,
   "baffleStepEnabled": true,
   "boundaryLoading": {
