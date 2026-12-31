@@ -11,7 +11,7 @@ https://github.com/user-attachments/assets/fc37197e-d6a9-442b-84b9-b6998098486a
 The box from the video to open and play with: [vented.ffs](examples/vented.ffs)
 
 **[→ Download](#download)** · **[Run it in the browser](https://ho-sch1.github.io/FFS/)** · free for non-commercial use ·
-any browser (Windows, Linux, Mac) or as a Mac app · [Help](HELP.md) · [Tips](TIPS.md) · [File formats](FORMATS.md)
+any browser (Windows, Linux, Mac) or as a Mac app · [Help](HELP.md) · [Tips](TIPS.md) · [Examples](EXAMPLES.md) · [File formats](FORMATS.md)
 
 ## Key features
 
@@ -103,6 +103,10 @@ Double-click it once, then open System Settings › Privacy & Security, scroll d
 
 What changed from version to version: the [Changelog](CHANGELOG.md). How to use it: the [Help](HELP.md),
 the same text as the program's own Help page.
+
+## Examples
+
+Cabinets to open and play with, with pictures: **[Examples](EXAMPLES.md)** (just started, more to come).
 
 ## Tips
 
