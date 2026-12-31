@@ -2,6 +2,26 @@
 
 What changed in each release, newest first: read down to the version you have. Downloads: [releases page](https://github.com/Ho-Sch1/FFS/releases).
 
+## 0.9.5 (2026-12-31)
+
+### New
+- **Cross-section curve:** the channel's cross-section along its way to the mouth, in a movable card (**Air map**, then **A**). It follows every edit; point at the curve and the place shows in the drawing. For horns and lines.
+- **Corner walls that meet in the middle:** with Mirror on, a corner line close to the mirror axis runs up to its own mirror twin, without a board there. For horn channels that narrow toward a slot shorter than the cabinet is deep.
+- **Board cutouts through CAD:** the plan DXF carries the cutouts of drawn boards on their own layers. Edit them in CAD, import the file again, and the open cabinet takes them over.
+- **Plan:** the DXF names every part, with quantity and thickness; the parts page shows boards the same way round as the other views and no longer dimensions curves point by point.
+- **Notes:** an optional title, shown on the button; the card grows with its text.
+
+### Simulation
+- **Slot ports:** the air inside ran about 15 % too slow. A long slot port's own pipe resonance now sits about 15 % higher; the tuning in the bass hardly moves. Round ports and drawn slots are not affected.
+- **3D Field:** half the mesh for slot ports shorter than the cabinet is deep.
+
+### Fixed
+- **Mirror:** switching it on could close a corner channel, move a cutout to the other side or make dimension lines jump. Dragging a slot board glued beside its mirror image made it jump. Importing a DXF with Mirror on doubled the walls.
+- **Corner channels:** boards in the way are now cut for the channel, and stuffing lies on its slanted board. Before, the 3D view could show the channel closed and the 3D Field refuse to start.
+- **Wall Modes** showed no box when the driver fires straight up or down.
+- **3D view:** some cabinets drawn as a top view opened flat, as seen from above.
+- **Settings:** tooltips are no longer cut off at the card's edge.
+
 ## 0.9.3 (2026-12-28)
 
 A quick fix on top of 0.9.2.

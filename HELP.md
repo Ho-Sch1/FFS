@@ -273,6 +273,10 @@ While drawing, a square marks an end caught on a board, and the
 pointer says what each end does. The line sticks to its boards: move them and it comes along. The board beside it is chosen when you draw (the nearest one)
 and stays, also in a narrow channel with another wall close by; for the other wall, delete the line and draw it nearer to that one.
 
+With [Mirror](#h-mirror) on, a line drawn close to the mirror axis (closer than to any board) runs up to its own mirror twin instead of a board: the two
+slanted boards meet on the axis. This narrows a channel toward a slot in the middle that is shorter than the cabinet is deep.
+Draw it near the axis, then pull it out to its place; Width and Depth in the card set the slope.
+
 Closed at both ends it is a **corner wall** with dead space behind it (a horn mouth, a tapered corner). The 3D view
 shows the channel's inside and, at a corner port, the opening in the board.
 
@@ -622,7 +626,7 @@ with 0° up and the cabinet in the middle.
   at once make a family. **Restore** carries on from that state (Undo takes it back); the design as it stood joins the list first as "before restore", unless a snapshot already holds it. × deletes one.
 - **Measurements**: drop `.frd`, `.zma`, `.ffscurve`, REW or Boundary Lab
   `.txt` files onto the page and they are drawn dashed in their graph.
-- **Notes** (the sheet after the snapshots' +): free text saved with the document — author, source, licence, ideas for later. Lines on the sheet = the document has notes. Web addresses in the text are links: a click opens them.
+- **Notes** (the sheet after the snapshots' +): free text saved with the document — author, source, licence, ideas for later. An optional title shows on the button, so whoever opens the file sees there is something to read. Lines on the sheet = the document has notes. Web addresses in the text are links: a click opens them.
 - The **curves** button under a graph's title lists its overlays (measurements, 3D runs, snapshots): click a name
   to hide or show it, set a level offset (SPL), × removes it. Overlays are saved with the document.
 
@@ -679,6 +683,15 @@ fold, a sharp edge, a leak between two boards — not whether that is too much: 
   element its mean, grey at zero.
 - **e** beside them: the extraction field the map is built on — each colour one station of the 1D model, how FFS
   reads the drawing. No scale and no frequency. The 3D Field page shows no section while e is on: pick Velocity or Pressure there.
+- **A** beside them opens the **cross-section**: the channel's area along its way to the mouth, as a curve in a card of its own,
+  for horns and lines. It follows every edit. Drag the card where it is out of the way; it stays open beside the 3D view,
+  × closes it. Opening it switches the map's colours off, for the plain drawing to work on;
+  **v**, **p** or **e** (or <kbd>V</kbd>) brings them back beside the card, the lit one again hides them. Point at the curve: the place shows across the channel in the drawing, with its area
+  in cm² and as a multiple of the cone area.
+  - The way starts at the channel's closed end, also with several openings; without one behind the driver, at the driver. Two mirrored arms are
+    added up to one curve; where a channel splits toward two unlike mouths, each curve goes on with its own arm.
+  - A small peak at a fold is the corner itself, wider across than the channel beside it. Read the run as a whole.
+  - A plain chamber has no channel, the card says so.
 
 <a id="h-field"></a>
 
@@ -797,7 +810,7 @@ sits across the depth, and the width. A slanted board shows its cutouts foreshor
 from behind are dashed; a mouth is an opening; a board cutout in the front shows as drawn, a corner port as its triangle; a corner channel behind an open mouth shows its slanted board. **Front** alone dimensions both
 ways, for printing the baffle on its own. **Parts** (there once the box has any) shows every brace as a cut part in true shape (a rib as its profile, bevels
 included), identical parts counted (2 × 19 mm), drilled holes as a circle with its diameter, and every board with cutouts as
-its face (length × depth, the back side wall on top) with the cutouts and the holes of its drivers and ports in it. The slanted
+its face, lying as in the other views (the edge at the back side wall is named below), with the cutouts and the holes of its drivers and ports in it. The slanted
 board of a corner channel is a part too: its larger face, the edge at the side wall on top, the smaller face dashed, the
 bevels of its long edges written below; so is each cap. The board a corner port goes through has the triangles cut out.
 
@@ -812,7 +825,7 @@ FFS_CUTOUT_BACK with a number each, every flat brace on a layer of its own (FFS_
 FFS\_ layers can be edited and [read back](#h-dxfback). The DXF
 always holds **everything**, whatever page the sheet shows, each view on layers of its own: the front on
 FRONT_BOARDS, FRONT_JOINTS, FRONT_CUTOUTS, FRONT_OPENINGS and FRONT_HIDDEN, the brace parts on BRACES, the boards with
-cutouts and the corner boards on BOARD_PARTS. Splitting parts,
+cutouts on BOARD_3 with their cutouts on FFS_BOARD_3_CUTOUT, the corner boards on BOARD_PARTS; over each part its name, how many of it and its thickness (PART_NAMES). Splitting parts,
 joints and steps for building is the CAD program's job.
 
 **STEP** (under **Export**) writes the cabinet as one closed solid for a CAD program (3D print, render, a
@@ -835,11 +848,14 @@ change it.
 
 ### Edit in CAD and read back
 
-With the cabinet still open, **Import DXF** reads FFS's own plan **back into it**: shape flat braces and side-wall cutouts
+With the cabinet still open, **Import DXF** reads FFS's own plan **back into it**: shape flat braces and cutouts
 in CAD, with arcs and exact positions, then import the file. Drivers, crossover, stuffing and curves stay. One Undo.
 
 - **One layer per part**: FFS_BRACE_2 is brace 2 (outline and holes), FFS_BRACE_2_CUTOUT its cutouts, FFS_CUTOUT_1 the first
   side-wall cutout (\_FRONT or \_BACK at the end: one side wall only). Change or replace the outline on that layer; it must be closed.
+- **Cutouts in a drawn board** (one that stands on edge in the section) are on FFS_BOARD_3_CUTOUT for board 3: in the front
+  view when the board faces you there, where the side walls' edges show as well, else on the board's part below the views. The part itself is on BOARD_3 (plan only). A part counted 2 ×
+  changes both boards. The text FFS-BOARD 3 must stay with its cutouts. A board cut into several pieces has no such layer unless it faces you in the front view.
 - **A new part** goes on FFS_BRACE, FFS_CUTOUT, FFS_CUTOUT_FRONT or FFS_CUTOUT_BACK, without a number.
 - **Missing or hidden layers change nothing**, so hide what is in the way. Delete a part in FFS, not in CAD.
 - All other layers are plan only. Walls are not read back: change them in FFS.
