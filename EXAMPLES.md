@@ -35,7 +35,7 @@ To open: [4Stack_closed.ffs](examples/4Stack_closed.ffs)
 
 ## FOnken
 
-Heavily braced Onken-style enclosure.
+Heavily braced Onken-style enclosure using a Faital Pro 18XL1800-8. 800 × 666 × 620 mm, tuned to about 32 Hz.
 
 | Drawing | 3D |
 |---|---|
