@@ -32,3 +32,15 @@ The same cabinet with closed corners that protect the driver.
 To open: [4Stack_closed.ffs](examples/4Stack_closed.ffs)
 
 *Design: H. Schibalsky, 2026, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Not a proven design.*
+
+## FOnken
+
+Heavily braced Onken-style enclosure.
+
+| Drawing | 3D |
+|---|---|
+| ![The FOnken in the drawing, with its curves](images/fonken-draw.png) | ![The FOnken in 3D](images/fonken-3d.png) |
+
+To open: [FOnken.ffs](examples/FOnken.ffs)
+
+*Design: H. Schibalsky, 2026, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).*
